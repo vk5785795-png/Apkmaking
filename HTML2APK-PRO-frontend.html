@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>HTML2APK PRO — Website to Android App</title>
+  <style>
+    :root{--blue:#2563eb;--blue2:#1d4ed8;--ink:#172033;--muted:#667085;--line:#e5eaf2;--bg:#f5f7fb;--white:#fff;--green:#12805c;--red:#c0392b;--shadow:0 18px 50px rgba(26,45,80,.08)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input{font:inherit}button{cursor:pointer}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1120px)/2));position:sticky;top:0;z-index:5}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:20px;letter-spacing:-.6px}.brand-mark{width:37px;height:37px;border-radius:11px;background:linear-gradient(135deg,#3678ff,#1746c5);display:grid;place-items:center;color:white;font-size:19px;box-shadow:0 6px 14px #2563eb33}.brand span span{color:var(--blue)}
+    .server{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#98a2b3}.dot.online{background:#12a36d;box-shadow:0 0 0 4px #12a36d18}.dot.offline{background:#d94841;box-shadow:0 0 0 4px #d9484118}
+    .wrap{max-width:1000px;margin:42px auto;padding:0 20px 60px}.hero{text-align:center;margin:0 auto 30px;max-width:720px}.eyebrow{display:inline-flex;gap:7px;align-items:center;background:#eaf1ff;color:#2457c5;border:1px solid #d8e5ff;border-radius:99px;padding:6px 11px;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,45px);line-height:1.12;letter-spacing:-1.6px;margin:15px 0 11px}.hero h1 em{font-style:normal;color:var(--blue)}.hero p{color:var(--muted);margin:0;font-size:15px}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:20px;align-items:start}.panel,.side-card{background:var(--white);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.panel{padding:26px}.side{display:grid;gap:14px}.side-card{padding:19px}.side-card h3{font-size:14px;margin:0 0 12px}.step{display:flex;gap:11px;margin:13px 0;color:var(--muted);font-size:13px}.step b{width:23px;height:23px;flex:0 0 23px;border-radius:8px;background:#edf3ff;color:var(--blue);display:grid;place-items:center;font-size:12px}.side-card p{font-size:12px;color:var(--muted);margin:0}.secure{display:flex;gap:9px;align-items:flex-start;color:var(--muted);font-size:12px}.secure strong{color:#344054;display:block;margin-bottom:2px}
+    .section-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:17px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.3px}.required{font-size:11px;color:var(--muted)}
+    .source-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f3f6fb;border:1px solid var(--line);padding:5px;border-radius:12px;margin-bottom:19px}.source-tab{border:0;background:transparent;padding:11px 8px;border-radius:8px;color:#667085;font-size:13px;font-weight:750}.source-tab.active{background:#fff;color:var(--blue);box-shadow:0 2px 7px #18223012}
+    .dropzone{border:1.5px dashed #b8c8e2;background:#f9fbff;border-radius:14px;padding:28px 18px;text-align:center;transition:.18s;cursor:pointer}.dropzone.drag{border-color:var(--blue);background:#eef4ff}.upload-icon{width:48px;height:48px;border-radius:14px;margin:0 auto 12px;background:#eaf1ff;color:var(--blue);display:grid;place-items:center;font-size:23px}.dropzone h3{font-size:14px;margin:0 0 4px}.dropzone p{font-size:12px;color:var(--muted);margin:0}.browse{color:var(--blue);font-weight:800}.file-meta{display:none;margin-top:13px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;text-align:left;align-items:center;gap:10px}.file-meta.show{display:flex}.file-symbol{width:34px;height:34px;border-radius:9px;background:#edf3ff;color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:850}.file-info{min-width:0;flex:1}.file-info strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-info small{color:var(--muted);font-size:11px}.remove{border:0;background:#f2f4f7;color:#667085;border-radius:7px;width:28px;height:28px;font-size:17px}
+    .url-wrap{display:none}.url-wrap.show{display:block}.url-note{font-size:12px;color:var(--muted);margin:9px 0 0}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:23px}.field{min-width:0}.field.full{grid-column:1/-1}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:7px}.field input{width:100%;height:44px;border:1px solid #d8dfeb;border-radius:9px;padding:0 12px;color:var(--ink);outline:none;background:#fff}.field input:focus{border-color:#6b95f5;box-shadow:0 0 0 3px #2563eb15}.hint{font-size:11px;color:var(--muted);margin-top:6px}.divider{height:1px;background:var(--line);margin:23px 0 17px}.build-btn{width:100%;height:49px;border:0;border-radius:10px;background:linear-gradient(100deg,#2f6df2,#1e55d5);color:#fff;font-weight:800;font-size:14px;box-shadow:0 7px 15px #2563eb2e;display:flex;align-items:center;justify-content:center;gap:9px}.build-btn:hover{background:var(--blue2)}.build-btn:disabled{opacity:.65;cursor:wait}.spinner{width:16px;height:16px;border:2px solid #ffffff66;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;display:none}@keyframes spin{to{transform:rotate(360deg)}}
+    .status{display:none;margin-top:15px;padding:12px 13px;border-radius:10px;font-size:12px;line-height:1.5;white-space:pre-wrap}.status.show{display:block}.status.info{background:#eff5ff;color:#234fa8;border:1px solid #dbe8ff}.status.success{background:#ecfdf3;color:#067647;border:1px solid #c9f0d9}.status.error{background:#fff1f0;color:#b42318;border:1px solid #ffd8d5}.status a{color:inherit;font-weight:800}.footnote{font-size:11px;color:var(--muted);text-align:center;margin:18px 0 0}.hidden{display:none!important}
+    @media(max-width:780px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.wrap{margin-top:28px}.panel{padding:20px}.topbar{height:62px}}@media(max-width:520px){.side{grid-template-columns:1fr}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero h1{letter-spacing:-1px}.topbar{padding:0 16px}.server span:last-child{display:none}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">▣</div><span>HTML2APK <span>PRO</span></span></div>
+    <div class="server"><i class="dot" id="serverDot"></i><span id="serverText">Checking build server…</span></div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">✦ Website to Android app</div>
+      <h1>Turn your website into an <em>Android APK</em></h1>
+      <p>Upload your website files or enter a live URL. Configure your app, build it, and download the APK.</p>
+    </section>
+    <div class="layout">
+      <section class="panel">
+        <div class="section-head"><h2>1. Choose your website source</h2><span class="required">Required</span></div>
+        <div class="source-tabs" role="tablist" aria-label="Website source">
+          <button class="source-tab active" id="fileTab" type="button" role="tab" aria-selected="true">▤ &nbsp; HTML / ZIP file</button>
+          <button class="source-tab" id="urlTab" type="button" role="tab" aria-selected="false">↗ &nbsp; Website URL</button>
+        </div>
+        <div id="filePane">
+          <input id="sourceFile" type="file" accept=".html,.htm,.zip, text/html, application/zip" hidden>
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose HTML or ZIP file">
+            <div class="upload-icon">⇧</div>
+            <h3>Drag and drop your file here</h3>
+            <p>or <span class="browse">browse files</span> from your device</p>
+            <p style="margin-top:8px">Supported: .HTML, .HTM, .ZIP · Max 50 MB</p>
+            <div class="file-meta" id="fileMeta">
+              <div class="file-symbol" id="fileSymbol">HTML</div>
+              <div class="file-info"><strong id="fileName"></strong><small id="fileSize"></small></div>
+              <button class="remove" id="removeFile" type="button" aria-label="Remove file">×</button>
+            </div>
+          </div>
+        </div>
+        <div class="url-wrap" id="urlPane">
+          <div class="field"><label for="siteUrl">Website URL</label><input id="siteUrl" type="url" placeholder="https://example.com" autocomplete="url"></div>
+          <p class="url-note">URL mode opens your live website inside the Android app. The device will need an internet connection.</p>
+        </div>
+        <div class="divider"></div>
+        <div class="section-head"><h2>2. Configure your Android app</h2><span class="required">Required</span></div>
+        <div class="field-grid">
+          <div class="field"><label for="appName">App name</label><input id="appName" type="text" maxlength="40" value="My HTML App" placeholder="My Awesome App"><div class="hint">Up to 40 characters</div></div>
+          <div class="field"><label for="packageId">Package ID</label><input id="packageId" type="text" value="com.example.myapp" placeholder="com.example.myapp" autocomplete="off"><div class="hint">Example: com.company.myapp</div></div>
+        </div>
+        <div class="divider"></div>
+        <button class="build-btn" id="buildBtn" type="button"><span class="spinner" id="spinner"></span><span id="buildLabel">Build Android APK</span><span id="buildArrow">→</span></button>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <p class="footnote">Your APK is generated by the connected build server. This page does not fake build results.</p>
+      </section>
+      <aside class="side">
+        <div class="side-card"><h3>How it works</h3>
+          <div class="step"><b>1</b><span>Upload your HTML/ZIP or paste a website URL.</span></div>
+          <div class="step"><b>2</b><span>Set your app name and unique package ID.</span></div>
+          <div class="step"><b>3</b><span>Build on the server and download your APK.</span></div>
+        </div>
+        <div class="side-card"><h3>Before you build</h3><div class="secure"><span>ⓘ</span><div><strong>ZIP structure</strong><p>Your ZIP should contain an <b>index.html</b> file and its related assets.</p></div></div><div style="height:13px"></div><div class="secure"><span>⌁</span><div><strong>Build requirements</strong><p>The server must have Java 17, Android SDK and Gradle configured.</p></div></div></div>
+      </aside>
+    </div>
+  </main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const API = ''; // Same-origin backend. If hosted separately, set e.g. 'https://your-api.example.com'
+  let selectedFile = null;
+  let sourceMode = 'file';
+
+  function showStatus(message, type='info') {
+    const el = $('status'); el.className = `status show ${type}`; el.textContent = message;
+  }
+  function clearStatus(){ $('status').className='status'; $('status').textContent=''; }
+  function setMode(mode){
+    sourceMode=mode;
+    $('fileTab').classList.toggle('active',mode==='file');
+    $('urlTab').classList.toggle('active',mode==='url');
+    $('fileTab').setAttribute('aria-selected',String(mode==='file'));
+    $('urlTab').setAttribute('aria-selected',String(mode==='url'));
+    $('filePane').classList.toggle('hidden',mode!=='file');
+    $('urlPane').classList.toggle('show',mode==='url');
+    clearStatus();
+  }
+  $('fileTab').addEventListener('click',()=>setMode('file'));
+  $('urlTab').addEventListener('click',()=>setMode('url'));
+  function formatSize(bytes){return bytes<1024*1024?`${(bytes/1024).toFixed(1)} KB`:`${(bytes/1024/1024).toFixed(2)} MB`;}
+  function setFile(file){
+    if(!file)return;
+    const ext=file.name.split('.').pop().toLowerCase();
+    if(!['html','htm','zip'].includes(ext)){showStatus('Please select an .html, .htm, or .zip file.','error');return;}
+    if(file.size>50*1024*1024){showStatus('File is larger than the 50 MB upload limit.','error');return;}
+    selectedFile=file;
+    $('fileSymbol').textContent=ext.toUpperCase();$('fileName').textContent=file.name;$('fileSize').textContent=formatSize(file.size);$('fileMeta').classList.add('show');clearStatus();
+  }
+  $('dropzone').addEventListener('click',e=>{if(e.target.closest('#removeFile'))return;$('sourceFile').click();});
+  $('dropzone').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('sourceFile').click();}});
+  $('sourceFile').addEventListener('change',e=>setFile(e.target.files[0]));
+  $('removeFile').addEventListener('click',e=>{e.stopPropagation();selectedFile=null;$('sourceFile').value='';$('fileMeta').classList.remove('show');clearStatus();});
+  ['dragenter','dragover'].forEach(name=>$('dropzone').addEventListener(name,e=>{e.preventDefault();$('dropzone').classList.add('drag');}));
+  ['dragleave','drop'].forEach(name=>$('dropzone').addEventListener(name,e=>{e.preventDefault();$('dropzone').classList.remove('drag');}));
+  $('dropzone').addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
+
+  async function checkServer(){
+    try{const r=await fetch(`${API}/api/health`,{cache:'no-store'});if(!r.ok)throw new Error();const data=await r.json();if(!data.ok)throw new Error();$('serverDot').className='dot online';$('serverText').textContent='Build server connected';}
+    catch{$('serverDot').className='dot offline';$('serverText').textContent='Build server not connected';}
+  }
+  function validPackage(value){return /^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*){1,5}$/.test(value);}
+  function setBusy(busy){$('buildBtn').disabled=busy;$('spinner').style.display=busy?'block':'none';$('buildLabel').textContent=busy?'Building APK…':'Build Android APK';$('buildArrow').textContent=busy?'':'→';}
+
+  $('buildBtn').addEventListener('click',async()=>{
+    clearStatus();
+    const appName=$('appName').value.trim();const packageId=$('packageId').value.trim();const siteUrl=$('siteUrl').value.trim();
+    if(!appName){showStatus('Enter an app name before building.','error');$('appName').focus();return;}
+    if(!validPackage(packageId)){showStatus('Invalid package ID. Use a format like com.company.myapp (letters, numbers and underscores only).','error');$('packageId').focus();return;}
+    if(sourceMode==='file'&&!selectedFile){showStatus('Choose an HTML or ZIP file first.','error');return;}
+    if(sourceMode==='url'){
+      try{const u=new URL(siteUrl);if(!['http:','https:'].includes(u.protocol)||u.username||u.password)throw new Error();}
+      catch{showStatus('Enter a valid public website URL beginning with https:// or http://.','error');$('siteUrl').focus();return;}
+    }
+    const form=new FormData();form.append('appName',appName);form.append('packageId',packageId);
+    if(sourceMode==='file')form.append('source',selectedFile,selectedFile.name);else form.append('siteUrl',siteUrl);
+    setBusy(true);showStatus('Build request sent. The server is preparing your Android project and compiling the APK. This may take several minutes.','info');
+    try{
+      const response=await fetch(`${API}/api/build`,{method:'POST',body:form});
+      if(!response.ok){let message='The build server could not create the APK.';try{const body=await response.json();if(body.error)message=body.error;}catch{}throw new Error(message);}
+      const blob=await response.blob();
+      if(!blob.size)throw new Error('The server returned an empty APK file.');
+      const disposition=response.headers.get('Content-Disposition')||'';
+      const match=disposition.match(/filename\*?=(?:UTF-8''|\")?([^\";]+)/i);
+      let filename=match?decodeURIComponent(match[1].replace(/"/g,'')):`${appName.replace(/[^a-z0-9_-]/gi,'_')}.apk`;
+      if(!filename.toLowerCase().endsWith('.apk'))filename+='.apk';
+      const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+      showStatus(`APK built successfully. Your download should begin now. File size: ${formatSize(blob.size)}.`,'success');
+    }catch(err){showStatus(err.message||'Build failed. Check that the build server is running and configured.','error');}
+    finally{setBusy(false);checkServer();}
+  });
+  checkServer();
+})();
+</script>
+</body>
+</html>
