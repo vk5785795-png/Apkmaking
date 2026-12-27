@@ -93,7 +93,7 @@ jobs:
           fi
 
           PKG_PATH=$(echo "$PKG_NAME" | tr '.' '/')
-          rm -rf app build.gradle settings.gradle gradlew gradle .gradle web_src
+          rm -rf app build.gradle settings.gradle gradle.properties local.properties gradlew gradle .gradle web_src
           mkdir -p "app/src/main/assets" "app/src/main/java/$PKG_PATH" "app/src/main/res/values" "web_src"
 
           LOAD_URL="file:///android_asset/index.html"
@@ -137,6 +137,16 @@ jobs:
               exit 1
               ;;
           esac
+
+          cat << EOF > local.properties
+          sdk.dir=${ANDROID_HOME}
+          EOF
+
+          cat << 'EOF' > gradle.properties
+          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          android.useAndroidX=true
+          android.nonTransitiveRClass=true
+          EOF
 
           cat << 'EOF' > settings.gradle
           pluginManagement {
@@ -250,7 +260,15 @@ jobs:
           fi
 
           gradle wrapper --gradle-version 8.7 --distribution-type bin --no-daemon
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          set +e
+          ./gradlew assembleDebug --no-daemon > build.log 2>&1
+          RC=$?
+          set -e
+          if [ $RC -ne 0 ]; then
+            echo "=== GRADLE FAILURE SUMMARY ==="
+            grep -E "FAILURE:|Caused by:|Execution failed|error:|Could not " build.log | tail -n 30 || tail -n 40 build.log
+            exit $RC
+          fi
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
