@@ -74,7 +74,7 @@ jobs:
             "platforms;android-34" \
             "build-tools;34.0.0"
 
-      - name: Build WebView APK from HTML2APK PRO source
+      - name: Build signed WebView APK from HTML2APK PRO source
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
           MODE: ${{ github.event.inputs.source_mode }}
@@ -138,6 +138,14 @@ jobs:
               ;;
           esac
 
+          keytool -genkeypair -v \
+            -keystore app/release.keystore \
+            -storepass android123 \
+            -alias html2apk \
+            -keypass android123 \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=HTML2APK, OU=Dev, O=Local, L=City, S=State, C=IN"
+
           cat << EOF > local.properties
           sdk.dir=${ANDROID_HOME}
           EOF
@@ -187,8 +195,19 @@ jobs:
                   versionCode ${VER_CODE}
                   versionName "${VER_NAME}"
               }
+              signingConfigs {
+                  release {
+                      storeFile file('release.keystore')
+                      storePassword 'android123'
+                      keyAlias 'html2apk'
+                      keyPassword 'android123'
+                  }
+              }
               buildTypes {
-                  release { minifyEnabled false }
+                  release {
+                      minifyEnabled false
+                      signingConfig signingConfigs.release
+                  }
               }
               compileOptions {
                   sourceCompatibility JavaVersion.VERSION_17
@@ -261,7 +280,7 @@ jobs:
 
           gradle wrapper --gradle-version 8.7 --distribution-type bin --no-daemon
           set +e
-          ./gradlew assembleDebug --no-daemon > build.log 2>&1
+          ./gradlew assembleRelease --no-daemon > build.log 2>&1
           RC=$?
           set -e
           if [ $RC -ne 0 ]; then
@@ -273,5 +292,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: html2apk-pro-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: html2apk-pro-release
+          path: app/build/outputs/apk/release/app-release.apk
