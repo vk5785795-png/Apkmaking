@@ -214,10 +214,17 @@ jobs:
                   targetCompatibility JavaVersion.VERSION_17
               }
           }
+          configurations.all {
+              resolutionStrategy {
+                  force 'androidx.activity:activity:1.7.2'
+                  force 'androidx.core:core:1.12.0'
+                  force 'androidx.core:core-ktx:1.12.0'
+              }
+          }
           dependencies {
               implementation 'androidx.appcompat:appcompat:1.6.1'
               implementation 'androidx.webkit:webkit:1.9.0'
-              implementation 'androidx.activity:activity:1.8.2'
+              implementation 'androidx.activity:activity:1.7.2'
           }
           EOF
 
@@ -318,7 +325,7 @@ jobs:
           set -e
           if [ $RC -ne 0 ]; then
             echo "=== GRADLE FAILURE SUMMARY ==="
-            grep -E "FAILURE:|Caused by:|Execution failed|error:|Could not " build.log | tail -n 30 || tail -n 40 build.log
+            grep -E "FAILURE:|Caused by:|Duplicate class|Execution failed|error:|Could not " build.log | tail -n 35 || tail -n 45 build.log
             exit $RC
           fi
 
