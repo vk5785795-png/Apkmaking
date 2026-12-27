@@ -1,28 +1,32 @@
-name: HTML2APK Full Builder
+name: HTML2APK PRO Builder
 
 on:
   workflow_dispatch:
     inputs:
-      mode:
-        description: "Source mode: html, zip, or url"
+      source_mode:
+        description: "html | zip | url"
         required: true
         default: "html"
+      html_file:
+        description: "HTML file name in repo root"
+        required: true
+        default: "HTML2APK-PRO-frontend.html"
       zip_path:
-        description: "ZIP path in repo (when mode=zip)"
+        description: "ZIP file path (when source_mode=zip)"
         required: false
         default: "site.zip"
       site_url:
-        description: "Website URL (when mode=url)"
+        description: "Website URL (when source_mode=url)"
         required: false
         default: "https://example.com"
       app_name:
         description: "App Name"
         required: true
-        default: "HTML2APK App"
+        default: "HTML2APK PRO"
       package_name:
-        description: "Package Name (e.g. com.mera.app)"
+        description: "Package ID"
         required: true
-        default: "com.mera.app"
+        default: "com.example.html2apkpro"
       version_code:
         description: "Version Code"
         required: true
@@ -70,10 +74,11 @@ jobs:
             "platforms;android-34" \
             "build-tools;34.0.0"
 
-      - name: Prepare WebView Android project and build APK
+      - name: Build WebView APK from HTML2APK PRO source
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
-          MODE: ${{ github.event.inputs.mode }}
+          MODE: ${{ github.event.inputs.source_mode }}
+          HTML_FILE: ${{ github.event.inputs.html_file }}
           ZIP_PATH: ${{ github.event.inputs.zip_path }}
           SITE_URL: ${{ github.event.inputs.site_url }}
           APP_NAME: ${{ github.event.inputs.app_name }}
@@ -95,11 +100,17 @@ jobs:
 
           case "$MODE" in
             html)
-              if [ ! -f "index.html" ]; then
-                echo "Error: repo root mein index.html nahi mili."
+              if [ -f "$HTML_FILE" ]; then
+                SRC_HTML="$HTML_FILE"
+              elif [ -f "HTML2APK-PRO-frontend.html" ]; then
+                SRC_HTML="HTML2APK-PRO-frontend.html"
+              elif [ -f "index.html" ]; then
+                SRC_HTML="index.html"
+              else
+                echo "Error: HTML file nahi mili ($HTML_FILE)."
                 exit 1
               fi
-              cp index.html app/src/main/assets/index.html
+              cp "$SRC_HTML" app/src/main/assets/index.html
               ;;
             zip)
               if [ ! -f "$ZIP_PATH" ]; then
@@ -109,11 +120,10 @@ jobs:
               unzip -q "$ZIP_PATH" -d web_src
               ENTRY_HTML=$(find web_src -type f -iname "index.html" | head -n 1)
               if [ -z "$ENTRY_HTML" ]; then
-                echo "Error: ZIP ke andar index.html nahi mili."
+                echo "Error: ZIP mein index.html nahi mili."
                 exit 1
               fi
-              ENTRY_DIR=$(dirname "$ENTRY_HTML")
-              cp -r "$ENTRY_DIR"/. app/src/main/assets/
+              cp -r "$(dirname "$ENTRY_HTML")"/. app/src/main/assets/
               ;;
             url)
               if ! echo "$SITE_URL" | grep -Eq '^https?://'; then
@@ -123,7 +133,7 @@ jobs:
               LOAD_URL="$SITE_URL"
               ;;
             *)
-              echo "Error: mode sirf html, zip, ya url hona chahiye."
+              echo "Error: source_mode html, zip, ya url hona chahiye."
               exit 1
               ;;
           esac
@@ -176,7 +186,7 @@ jobs:
                   <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.action.LAUNCHER" />
+                          <category android:name="android.intent.category.LAUNCHER" />
                       </intent-filter>
                   </activity>
               </application>
@@ -229,5 +239,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: app-debug-apk
+          name: html2apk-pro-debug
           path: app/build/outputs/apk/debug/app-debug.apk
